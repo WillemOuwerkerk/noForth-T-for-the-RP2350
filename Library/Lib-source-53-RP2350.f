@@ -348,7 +348,7 @@ hx D000,0000 @ 0= [if]
     v: inside
     MAX-CLK
     dm 96,000,000   over !  cell+       \ PLL clock
-    hx B0           over h! 2 +         \ Core voltage 1V
+    hx B0           over h! 2 +         \ Core voltage 1.10V
     hx 5052         over h! 2 +         \ PLL dividers
     1 2 b+b         swap !              \ Peripheral & USB/ADC clock
     4 cfg @ [if]                        \ Is it a duo version?
@@ -371,7 +371,7 @@ hx D000,0000 @ 0= [if]
 v: inside
     MAX-CLK
     dm 144,000,000  over !  cell+       \ PLL clock
-    hx B0           over h! 2 +         \ Core voltage 1V
+    hx B0           over h! 2 +         \ Core voltage 1.1V
     hx 6042         over h! 2 +         \ PLL dividers
     1 3 b+b         swap !              \ Peripheral & USB/ADC clock
     4 cfg @ [if]                        \ Is it a duo version?
