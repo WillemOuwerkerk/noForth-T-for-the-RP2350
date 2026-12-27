@@ -504,6 +504,16 @@ v: inside
 [then]
 %%
 
+chapter SLOW-DOWN
+\ Slow down clock after startup to 16 Mhz 
+v: inside
+: SLOW-DOWN     ( -- )      begin  cell us  usb? until  80 ms  dm 16,000 khz ;
+
+v: fresh
+' slow-down to app 
+freeze
+%%
+
 chapter 38K4
 dm 38400    2 cfg ! \ Baudrate is 38k4
 4 cfg @ abs 4 cfg ! \ Make sure to (re)start the second image
