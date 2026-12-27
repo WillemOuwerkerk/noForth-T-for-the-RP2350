@@ -510,8 +510,7 @@ v: inside
 : SLOW-DOWN     ( -- )      begin  cell us  usb? until  80 ms  dm 16,000 khz ;
 
 v: fresh
-' slow-down to app 
-freeze
+' slow-down to app  \ freeze
 %%
 
 chapter 38K4
@@ -9466,7 +9465,7 @@ v: extra definitions
 : &PAGE         ( -- )      0 dm 72000 &fill ;
 
 v: fresh
-shield ST7789\  freeze
+shield ST7789\  \ freeze
 %%
 
 chapter ST7789DEMO\
@@ -9742,7 +9741,7 @@ v: forth definitions
     repeat  drop  close-mov ;   \ No number? Save & close file
 
 v: fresh
-shield WRITEMOV\  freeze
+shield WRITEMOV\  \ freeze
 here swap - dm .
 %%
 
@@ -12413,7 +12412,7 @@ v: extra definitions
 *)
 
 v: fresh
-shield PIO-US\  freeze
+shield PIO-US\  \ freeze
 %%
 
 chapter SHOW-US
