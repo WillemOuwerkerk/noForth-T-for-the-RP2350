@@ -10926,12 +10926,14 @@ clean-pio  decimal          \ Empty code space mirror
     0 =exec                 \ Start SM-0 at address 0
 pio}
 
+v: extra definitions
 : PEMIT ( ch -- )   \ Character to PIO UART
     begin  0 tx-depth  3 < until  0 >txf ;
 
 : PTYPE ( a u -- )  0 ?do  count pemit  loop  drop ;
 : ABC   ( -- )      s" ABC " ptype ;
 : PICO  ( -- )      s" RP2040 " ptype ;
+v: fresh
 %%
 
 chapter UART-1
@@ -10965,6 +10967,7 @@ clean-pio  decimal          \ Empty code space mirror
     0 =exec                 \ Start SM-0 at address 0
 pio}
 
+v: extra definitions
 : *EMIT     ( ch -- )   \ Character to PIO UART-0
     begin  0 tx-depth  3 < until  0 >txf ;
 
@@ -10980,8 +10983,10 @@ pio}
     27 1 =out-pins          \ GPIO 27 for OUT & SET
     27 1 =set-pins
     0 =exec                 \ Start SM-1 at address 0
+v: fresh
 pio}
 
+v: extra definitions
 : ~EMIT ( ch -- )   \ Character to PIO UART-1
     begin  1 tx-depth  3 < until  1 >txf ;
 
@@ -11047,6 +11052,7 @@ pio}
     over =exec              \ Start SM-1 UART in program
 pio}
 
+v: extra definitions
 \ Send character 'ch' using PIO uart TX
 : PEMIT ( ch -- )   \ Character to PIO UART
     begin  0 tx-depth  3 < until  0 >txf ;
@@ -11063,6 +11069,7 @@ pio}
 
 : DEMO  ( -- )      \ Send & receive a small string
     abc  1 ms  begin  pkey? while  pkey emit  repeat ;
+v: fresh
 %%
 
 chapter UART-3
@@ -11129,6 +11136,7 @@ pio}
 pio}
 
 
+v: extra definitions
 \ Send character 'ch' using PIO uart TX
 : PEMIT ( ch -- )   \ Character to PIO UART
     begin  0 tx-depth  3 < until  0 >txf ;
@@ -11176,12 +11184,13 @@ create TEXT 64 allot    \ Chat box
             then
         then
     27 = until ; \ Stop on escape char
+v: fresh
 %%
 
 chapter UART-4
 hex
 (*
-    Alternative UART pins on the Picu using this software
+    Alternative UART pins on the Pico using this software
     Single UART, TX on state machine 0 & RX on state machine 1 of PIO 0
 *)
 
@@ -11196,8 +11205,8 @@ clean-pio  decimal          \ Empty code space mirror
 0 0 {pio                    \ Use state machine-0 on PIO-0
 \   9600 =baud              \ 9600
 \   38400 =baud             \ 38k4
-\   115200 =baud            \ 115k2
-    460800 =baud            \ 460k8
+    115200 =baud            \ 115k2
+\   460800 =baud            \ 460k8
     26 1 =side-pins  opt    \ GPIO 26 for optional SIDE
     26 1 =out-pins          \ GPIO 26 for OUT & SET
     26 1 =set-pins
@@ -11216,8 +11225,8 @@ pio}
 1 0 {pio                    \ Use state machine-1 on PIO-0
 \   9600 =baud              \ 9600
 \   38400 =baud             \ 38k4
-\   115200 =baud            \ 115k2
-    460800 =baud            \ 460k8
+    115200 =baud            \ 115k2
+\   460800 =baud            \ 460k8
     27 =jmp-pin
     27 =in-pin              \ GPIO 27 for IN & SET
     1 27 1 =inputs          \ Pull-up on input
@@ -11242,6 +11251,7 @@ pio}
 pio}
 
 
+v: extra definitions
 \ Send character 'ch' using PIO uart TX
 : PEMIT ( ch -- )   \ Character to PIO UART
     begin  0 tx-depth  3 < until  0 >txf ;
@@ -11266,6 +11276,7 @@ pio}
     ['] key) to 'key
     ['] emit) to 'emit
     ['] key?) to 'key? ;
+v: fresh
 %%
 
 chapter UART-5
@@ -11332,6 +11343,7 @@ pio}
 pio}
 
 
+v: extra definitions
 \ Send character 'ch' using PIO uart TX
 : PEMIT ( ch -- )   \ Character to PIO UART
     begin  0 tx-depth  3 < until  0 >txf ;
@@ -11356,6 +11368,7 @@ pio}
     ['] key) to 'key
     ['] emit) to 'emit
     ['] key?) to 'key? ;
+v: fresh
 %%
 
 
@@ -12241,6 +12254,7 @@ need arshift
 need piobase\
 
 hex
+v: inside also definitions
 : PIO-PROG
     00000000 50200000 !
 \   0001F000 502000CC !
@@ -12285,7 +12299,6 @@ hex
     1 0 sm-on ;             \ Start SM0
 pio-prog
 
-v: inside definitions
 : DHT22>    ( -- x chk )
     0002 0 exec-opc             \ Start new measurement
     begin  0 rx-depth 1- until  \ Fifo minimal two deep?
@@ -12395,7 +12408,7 @@ shield PIO-US\  freeze
 
 chapter SHOW-US
 
-' pio-us\ drop
+need pio-us\    \ Using GPIO20 & GPIO21 when not defined yet
 
 : SHOW-US   ( -- )              \ Show distance in mm or a dash
     base @ >r  decimal
