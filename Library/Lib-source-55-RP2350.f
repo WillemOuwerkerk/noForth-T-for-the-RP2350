@@ -1,4 +1,4 @@
-\ noForth library file, about 376 kBytes
+\ noForth t RP2350 library file, about 376 kBytes
 
 chapter COPYRIGHT
 cr .(    COPYRIGHT {c} 2024-2026, Willem Ouwerkerk & Albert Nijhof    )
@@ -61,7 +61,7 @@ chapter RESTORE-LIB
 \ Restore library pointers using adjust
 need last\
 
-hex v: inside
+hex  v: inside
 : ADJUST        ( -- )
     10101000 dup to lib-org  begin  c@+ FF = until  1- to libhere ;
 
@@ -81,7 +81,7 @@ chapter LOOK
 \ A library consists of 09 {tab}, 0D {cr} and ASCII chars
 \ ranging from blank to ~ others chars are not allowed
 \ LOOK to the code of any chapter in the library
-v: inside also  definitions \ Show the library source code of a chapter
+hex  v: inside also  definitions \ Show the library source code of a chapter
 : .LINE     ( a1 -- a2 ch ) begin c@+ dup BL < 0= while emit repeat ;
 : .DIVIDER  ( -- )          cr  10 for ." -- " next  cr ;
 
@@ -223,7 +223,7 @@ hex
     Show stack comment for a library chapter
 *)
 
-v: inside also definitions
+hex  v: inside also definitions
 : .LINE     ( a1 -- a2 ch )
     begin c@+ dup BL < 0= while emit repeat ;
 
@@ -258,7 +258,7 @@ v: fresh
 %%
 
 chapter -CHAPTERS
-hex \ backward scan, code A.N.
+hex  \ backward scan, code A.N.
 : -SCAN     ( z a1 ch -- z a2 )    \ a2 = adr behind found char ch
     >r
     begin 2dup <
@@ -293,7 +293,7 @@ v: fresh
 chapter LED
 ( GPIO -- ) \ Change GPIO pin for LED
 need [if]
-depth 0= [if]  abort  [then]
+hex  depth 0= [if]  abort  [then]
 dup dm 30 2 within [if]  drop  dm 24  [then] \ Invalid switch pin?
 0 cfg 1+ c!         \ GPIO-xx for S?
 4 cfg @ abs 4 cfg ! \ Make sure to (re)start the second image
@@ -304,7 +304,7 @@ cr .( Test LED ) led 40 ms led
 chapter PIN
 ( GPIO -- ) \ Change GPIO pin for S?
 need [if]
-depth 0= [if]  abort  [then]
+hex  depth 0= [if]  abort  [then]
 dup dm 30 2 within [if]  drop  dm 24  [then] \ Invalid switch pin?
 0 cfg c!            \ GPIO-xx for S?
 4 cfg @ abs 4 cfg ! \ Make sure to (re)start the second image
@@ -313,6 +313,7 @@ cr .( Test S? ) s? .
 %%
 
 chapter LOCK-PIN
+hex
 2           0 cfg c! \ Use bit 2 for input
 origin      3 cfg !  \ Used GPIO input address
 4 cfg @ abs 4 cfg !  \ Make sure to (re)start the second image
@@ -329,7 +330,7 @@ hx D000,0000 @ 0= [if]
     hx 3C53         over h! 2 +         \ PLL dividers
     1 1 b+b         swap !              \ Peripheral & USB/ADC clock
     4 cfg @ [if]                        \ Is it a duo version?
-        ramborder 3C44 + >r             \ MAX-CLK of core1
+        ramborder hx 3C44 + >r          \ MAX-CLK of core1
         MAX-CLK @+      r@  !           \ Copy clock table
         @+              r@ cell+  !
         @               r> cell+ cell+ !
@@ -352,7 +353,7 @@ hx D000,0000 @ 0= [if]
     hx 5052         over h! 2 +         \ PLL dividers
     1 2 b+b         swap !              \ Peripheral & USB/ADC clock
     4 cfg @ [if]                        \ Is it a duo version?
-        ramborder 3C44 + >r             \ MAX-CLK of core1
+        ramborder hx 3C44 + >r          \ MAX-CLK of core1
         MAX-CLK @+      r@  !           \ Copy clock table
         @+              r@ cell+  !
         @               r> cell+ cell+ !
@@ -375,7 +376,7 @@ v: inside
     hx 6042         over h! 2 +         \ PLL dividers
     1 3 b+b         swap !              \ Peripheral & USB/ADC clock
     4 cfg @ [if]                        \ Is it a duo version?
-        ramborder 3C44 + >r             \ MAX-CLK of core1
+        ramborder hx 3C44 + >r          \ MAX-CLK of core1
         MAX-CLK @+  r@  !               \ Copy clock table
         @+          r@ cell+  !
         @           r> cell+ cell+ !
@@ -398,7 +399,7 @@ hx D000,0000 @ 0= [if]
     hx 4041         over h! 2 +         \ PLL dividers 12*64/4
     dm 2 4 b+b      swap !              \ Peripheral & USB/ADC clock
     4 cfg @ [if]                        \ Is it a duo version?
-        ramborder 3C44 + >r             \ MAX-CLK of core1
+        ramborder hx 3C44 + >r          \ MAX-CLK of core1
         MAX-CLK @+      r@  !           \ Copy clock table
         @+              r@ cell+  !
         @               r> cell+ cell+ !
@@ -421,7 +422,7 @@ hx D000,0000 @ 0= [if]
     hx 5041         over h! 2 +         \ PLL dividers
     dm 2 5 b+b      swap !              \ Peripheral & USB/ADC clock
     4 cfg @ [if]                        \ Is it a duo version?
-        ramborder 3C44 + >r             \ MAX-CLK of core1
+        ramborder hx 3C44 + >r          \ MAX-CLK of core1
         MAX-CLK @+      r@  !           \ Copy clock table
         @+              r@ cell+  !
         @               r> cell+ cell+ !
@@ -444,7 +445,7 @@ hx D000,0000 @ 0= [if]
     hx 8041         over h! 2 +         \ PLL dividers
     dm 3 8 b+b      swap !              \ Peripheral & USB/ADC clock
     4 cfg @ [if]                        \ Is it a duo version?
-        ramborder 3C44 + >r             \ MAX-CLK of core1
+        ramborder hx 3C44 + >r          \ MAX-CLK of core1
         MAX-CLK @+      r@  !           \ Copy clock table
         @+              r@ cell+  !
         @               r> cell+ cell+ !
@@ -467,7 +468,7 @@ hx D000,0000 @ 0= [if]
     hx 4821         over h! 2 +         \ PLL dividers
     dm 4 9 b+b      swap !              \ Peripheral & USB/ADC clock
     4 cfg @ [if]                        \ Is it a duo version?
-        ramborder 3C44 + >r             \ MAX-CLK of core1
+        ramborder hx 3C44 + >r          \ MAX-CLK of core1
         MAX-CLK @+      r@  !           \ Copy clock table
         @+              r@ cell+  !
         @               r> cell+ cell+ !
@@ -488,9 +489,9 @@ v: inside
     dm 480,000,000  over !  cell+       \ PLL clock
     hx 150          over h! 2 +         \ Core voltage 1.7V
     hx 5021         over h! 2 +         \ PLL dividers
-    4 0A b+b        swap !              \ Peripheral & USB/ADC clock
+    4 dm 10 b+b     swap !              \ Peripheral & USB/ADC clock
     4 cfg @ [if]                        \ Is it a duo version?
-        ramborder 3C44 + >r             \ MAX-CLK of core1
+        ramborder hx 3C44 + >r          \ MAX-CLK of core1
         MAX-CLK @+      r@  !           \ Copy clock table
         @+              r@ cell+  !
         @               r> cell+ cell+ !
@@ -506,7 +507,7 @@ v: inside
 
 chapter SLOW-DOWN
 \ Slow down clock after startup to 16 Mhz 
-v: inside
+hex  v: inside
 : SLOW-DOWN     ( -- )      begin  cell us  usb? until  80 ms  dm 16,000 khz ;
 
 v: fresh
@@ -620,7 +621,7 @@ chapter -2ROT
 %%
 
 chapter ON
-hex \ Set or clear the contents of a cell in the dictionary
+hex  \ Set or clear the contents of a cell in the dictionary
 v: extra definitions
 \ code ON     ( a -- )   \ Store true in 'a'
 \    day 0 # movs,
@@ -636,9 +637,8 @@ v: fresh
 
 chapter OFF
 need [if]
-hex \ Set or clear the contents of a cell in the dictionary
+hex  \ Set or clear the contents of a cell in the dictionary
 v: extra definitions
-hex \ Set or clear the contents of a cell in the dictionary
 \ code OFF    ( a -- )   \ Store false in 'a'
 \    day 0 # movs,
 \    2r> again,          \ Prepare jump to ON
@@ -862,12 +862,12 @@ hex  v: forth definitions   \ The never dying CASE
 code OF?    ( x1 x2 -- x1 f )
    1B5B680D ,  3B0142AE ,  C804419B ,  46A7CA10 ,
 end-code
-: CASE      hx 88 ; immediate
+: CASE      88 ; immediate
 : OF        postpone of? postpone if postpone drop ; immediate
 : ENDOF     postpone else ; immediate
 : ENDCASE   ( x -- )
    postpone drop
-   begin postpone then hx 88 of?
+   begin postpone then  88 of?
    until drop ; immediate
 %%
 
@@ -999,7 +999,7 @@ v: fresh
 chapter RANDOM
 \ Pseudo random number generation: RANDOM CHOOSE
 v: inside also definitions
-decimal \ 32-bit pseudo random generator with 2 seeds in values
+decimal  \ 32-bit pseudo random generator with 2 seeds in values
 create SEEDS  2345 , 6789 ,
 v: extra definitions
 \ : RANDOM    ( -- u )  \ Design by J.J.Hoekstra
@@ -1068,7 +1068,7 @@ hex  v: extra definitions
     key? dup 0= ?EXIT
     drop key  bl over =
     if drop key
-    then hx 1B over = ?abort
+    then hx 1B over = ?abort ( Esc )
     bl <> ;
 v: fresh
 %%
@@ -1238,7 +1238,7 @@ chapter .DATA
 \ Print data word as chars and hexadecimal
 need pchar
 
-v: extra definitions
+hex  v: extra definitions
 false value SHORT?
 v: inside also definitions
 : .DATA     ( +n -- )
@@ -1521,7 +1521,7 @@ need >NFA
     0 <# # # # ch , hold #s #> type ."  MHz " ;
 
 
-V: fresh inside
+v: fresh inside
 : .CFG      ( -- )
     base @  decimal                         \ Print in decimal
     MAX-CLK @+ dm 1,000,000 /               \ Calculate PLL clock in MHz
@@ -2518,8 +2518,8 @@ v: assembler definitions
 \   55 ?pair drop  reveal ;
 
 v: fresh
-here swap -  dm . .( bytes )
 shield ASM\
+cr .( ASM length ) here swap -  dm . .( bytes )
 %%
 
 chapter PIO\
@@ -2560,7 +2560,7 @@ v: forth definitions
 v: vocabulary PIOS     \ Active words
 
 \ Hold copy's of PIO's internal data & address pointers
-HEX  v: inside also definitions
+hex  v: inside also definitions
 3 constant #PIO                 \ Number of PIO's
 0 value HEX?                    \ Debug on/off flag
 0 value PDP                     \ PIO actions pointer
@@ -2961,7 +2961,7 @@ v:  also pios                           \ Select PIO voc. & security
 v: fresh
 shield PIO\
 
-\ More portable disassembler vsn 0.3
+\ More portable PIO disassembler vsn 0.3
 \
 \ Version 0.2c: Changed factorisation & removed decode bug from .IN
 \               Opcode decoding & integrated with PIO-ass!
@@ -3291,7 +3291,7 @@ chapter -HEAD
 %%
 
 chapter BITARRAY
-hex \ Bit array for compact noting of precence or on/off state
+hex  \ Bit array for compact noting of precence or on/off state
 v: extra definitions
 \ : LOC       ( bit-nr a -- bit byte-addr ) \ Bit location in word-addr
 \    cell+ over 5 rshift +  >r \ Convert to byte addresses
@@ -3350,7 +3350,7 @@ v: fresh
 %%
 
 chapter ?TASK
-v: inside also  definitions
+hex  v: inside also  definitions
 : ?TASK     ( task -- task ) \ Valid task, IT checks for A valid R0
     dup main = ?exit                \ Do nothing on MAIN!
     dup his r0 @ [ xorg 1000 + ] literal  xorg  within ?abort ;
@@ -3473,7 +3473,7 @@ need >nfa
 v: inside
 need ?task
 
-hex \ Multitasker wordset
+hex  \ Multitasker wordset
 v: inside also  definitions
 ' main drop \ This file is for noForth multitask only!
 
@@ -3816,7 +3816,7 @@ chapter IMAGE
 \ HEX>UF2 tool, that can be loaded & executed in Win32Forth
 \ Usage: HEX>UF2 "filename"
 
-hex v: inside also  definitions
+hex  v: inside also  definitions
   1000,0000 constant XIP        \ Start of XIP memory
 v: forth definitions
 : CORE      ( -- end start )    \ Boot image only!
@@ -3936,7 +3936,7 @@ shield MEASURE\
 %%
 
 chapter .WORK
-\ .WORK print on time after a reset
+hex  \ .WORK print on time after a reset
 
 : .WORK     ( -- )
     base @ >r  decimal
@@ -4216,7 +4216,7 @@ v: extra definitions
 ' usb-on  to &config \ Fill configuration vector
 v: fresh
 shield CDC\  \ freeze
-here swap - dm .
+cr .( CDC = ) here swap - dm . .( bytes )
 %%
 
 
@@ -4542,7 +4542,7 @@ v: extra definitions
 ' usb-on   to &config   \ Fill additional configuration vector
 v: fresh
 shield CDC0\  \ freeze
-here swap - dm .
+cr .( CDC0 = ) here swap - dm . .( bytes )
 %%
 
 chapter CDC1\
@@ -4591,7 +4591,7 @@ v: extra definitions
 ' usb-on   to &config   \ Fill additional configuration vector
 v: fresh
 shield CDC1\  \ freeze
-here swap - dm .
+cr .( CDC1 = ) here swap - dm . .( bytes )
 %%
 
 
@@ -4610,7 +4610,7 @@ need @name
 v: inside
 need >nfa
 
-v: inside also  definitions
+hex  v: inside also  definitions
 : INTERPRET?    ( a -- f )      \ 'a' within INTERPRET
     ['] interpret  [ ' ms >nfa 1- cell- ] literal  within ;
 
@@ -4641,7 +4641,7 @@ v: inside also  definitions
     then  ;
 
 ' .fault  to &fault
-chere swap - dm .
+cr .( Hardfault = ) here swap - dm . .( bytes )
 v: fresh
 %%
 
@@ -4830,7 +4830,7 @@ shield CORE1\
 %%
 
 chapter CORE0
-\ Demo-1a: a counter between two cores
+hex  \ Demo-1a: a counter between two cores
 : CORE0         ( -- )                  \ Count on core-0 using two cores
     empty-fifo  1 fifo!
     begin
@@ -4842,7 +4842,7 @@ chapter CORE0
 %%
 
 chapter CORE1
-\ Demo-1b: a counter between two cores
+hex  \ Demo-1b: a counter between two cores
 : CORE1         ( -- )          \ Display counter from core-0
     begin
         begin  10 us  rxf? until    \ Wait for data received
@@ -4899,7 +4899,7 @@ D0000010 constant GPIO-OUT          \ GPIO output value
 %%
 
 chapter ADC
-hex \ More on ADC chapter 12.4 page 1066 ff
+hex  \ More on ADC chapter 12.4 page 1066 ff
 400A0000 constant ADC-CS            \ ADC Control and Status
 400A0004 constant ADC-RESULT        \ Result of most recent ADC conversion
 
@@ -5019,7 +5019,7 @@ hex
 %%
 
 chapter KHZ>
-hex \ Convert spi-clock to divider values
+hex  \ Convert spi-clock to divider values
 v: inside also definitions
 : KHZ>          ( khz -- div1 div2 )
     0 cfg 2 + h@ dm 10 *  swap /                \ Calculate divisor
@@ -5040,7 +5040,7 @@ v: inside
 [then]
 v: extra definitions  inside
 : LOOPBACK  ( f -- )        \ Loopback mode for spi-0 on/off
-    'spi >r  1 and  r@ @ 0E and or r> ! ;
+    'spi >r  1 and  r@ @ hx 0E and or r> ! ;
 v: fresh
 %%
 
@@ -5343,6 +5343,7 @@ need [if]
     hardware  dm 12 need i2c-slave\
 [then]
 
+hex
 : IO-SLAVE      ( -- )          \ Send & receive I2C data on MY address
     84 30 device-on  cr         \ I2C slave on addr. 30 active
     begin
@@ -5357,7 +5358,7 @@ need [if]
 %%
 
 chapter COUNTER
-\ I2C slave demo (master code part)
+hex  \ I2C slave demo (master code part)
 
 need [undefined]
 need [if]
@@ -5378,7 +5379,7 @@ need >pcf8574
 
 
 chapter MDMP
-\ I2C slave demo (master code part)
+hex  \ I2C slave demo (master code part)
 
 need [undefined]
 need [if]
@@ -5416,7 +5417,7 @@ need [if]
     hardware  dm 12  need i2c-slave\
 [then]
 
-v: inside also definitions
+hex  v: inside also definitions
 create RAM  100 allot       \ Data buffer
 0 value MEM                 \ Pointer
 
@@ -5503,7 +5504,7 @@ need [if]
     hardware  dm 100 dm 14  need i2c\
 [then]
 
-v: extra definitions
+hex  v: extra definitions
 : {EEADDR       ( ea +n -- )    \ Address EEPROM
     52 device!  {i2c-write  bus! ;                      \ 24C02 EE-addr.
 
@@ -5598,7 +5599,7 @@ need [if]
 [then]
 need .byte
 
-v: inside also definitions
+hex  v: inside also definitions
 \ I2C bus scanner, after the original sample implementation by J. J. Hoekstra
 \ : .BYTE         ( byte -- )         0 <# # # #> type space ;
 
@@ -5834,7 +5835,7 @@ shield WS2812MULTI\
 %%
 
 chapter ||
-v: inside also definitions
+hex  v: inside also definitions
 : ||    ( bitrow -- )        \ Read & compile 16-bit character row
     0  0D parse  10 min bounds
     ?do  2*  i c@ ch X =  -  loop  h, ;
@@ -5843,7 +5844,7 @@ v: fresh
 
 
 chapter |
-hex v: inside also definitions
+hex  v: inside also definitions
 : |     ( bitrow -- )        \ Read & compile 8-bit character row
     0  0D parse  8 umin bounds
     do  2*  i c@ ch X =  -  loop  c, ;
@@ -8462,7 +8463,7 @@ v: fresh
 chapter {OLED
 hardware  dm 16 0 need spi\   \ Load driver for GPIO16 and SPI-0
 
-hex ( OLED SPI-driver )
+hex  ( OLED SPI-driver )
 v: inside also definitions
 D0000030 constant GPIO-OE           \ GPIO output enable
 D0000010 constant GPIO-OUT          \ GPIO output value
@@ -8949,6 +8950,7 @@ hardware  need &cr
 v: inside
 hardware  need bold
 hardware  need bootkey?
+hex
 : BOLD-DEMO ( -- )              \ Display thin large token set
     oled-on  bold  &page
     &" Egel project"   &cr      \ Startup message
@@ -8984,7 +8986,7 @@ v: inside
 need graphic    \ Graphic character emit
 hardware  need bootkey?
 
-v: fresh inside
+hex  v: fresh inside
 : GRAPHIC-DEMO ( -- )               \ Display graphic token set
     oled-on  thin  &page
     &" Egel project"                \ Startup message
@@ -9016,7 +9018,7 @@ v: inside
 hardware  need graphic    \ Graphic character emit
 hardware  need bootkey?
 
-v: inside also definitions
+hex  v: inside also definitions
 : EGEL      ( y x -- )          \ Print hedgehog at pos y x
     empty                       \ Erase custom characters
     dm 59 0 >cc  dm 52 0 >cc    \ Build four custom characters: p
@@ -9096,6 +9098,7 @@ hardware
 : (MS)  ( u -- )
     for  1 ms  bootkey? if rdrop exit then  next ;
 
+hex
 : OLED  ( -- )
     begin
         egel-demo  400 (ms)
@@ -9159,7 +9162,7 @@ SPI is chapter 12.3 from page 1047 ff
 need [IF]
 hardware  need KHZ>
 
-v: inside also definitions
+hex  v: inside also definitions
 \ Check for valid SPI start GPIO & select SPI register base address
     dup 00 =      over 04 = or  over dm 16 = or     ( spi-0 )
     over 08 = or  over dm 12 = or [if]              ( spi-1 )
@@ -9169,7 +9172,6 @@ v: inside also definitions
         cr .( Wrong GPIO for SPI valid are 0, 4, 8, 12, 16: )  dm .  abort
     [then]
 
-hex
 D0000030 constant GPIO-OE           \ GPIO output enable
 D0000010 constant GPIO-OUT          \ GPIO output value
 
@@ -9476,7 +9478,7 @@ need [if]
     dm 16  need ST7789\
 [then]
 
-v: fresh
+hex  v: fresh
 : DEMO1
     lcd-init  &page
     begin
@@ -9510,7 +9512,7 @@ shield ST7789DEMO\
 %%
 
 chapter MOVIE\
-hex v: inside also
+hex  v: inside also
 create PICT0  dm 44,000 allot  \ Picture output test buffer
 
     0 value SIZE
@@ -9677,6 +9679,7 @@ Usage:
 need [if]
 depth 0= [if]  dm 16  [then]        \ No data take smallest Flash size
 
+hex
 dup dm 16 =  [if]
     1020,0000 constant FLASH-END    \ 16 megabit flash
 [then]
@@ -9742,7 +9745,7 @@ v: forth definitions
 
 v: fresh
 shield WRITEMOV\  \ freeze
-here swap - dm .
+cr .( Movie writer ) here swap - dm . .( bytes )
 %%
 
 
@@ -12610,7 +12613,7 @@ chapter MOVES
 need task
 need tasks
 
-task: SERVOS
+hex  task: SERVOS
 : MOVES     ( -- )
     begin
         dm 80 0 do 
@@ -12734,5 +12737,5 @@ shield PIOSERVO\
 close-lib
 
 v: inside
-libhere  lib-org - dm .
+cr .( Library size ) libhere  lib-org - dm . .( bytes )
 v: fresh
