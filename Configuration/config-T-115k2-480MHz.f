@@ -24,19 +24,26 @@ Valid data for these parameters are:
 
 *)
 
-decimal
-
-24 25 b+b 30000 h+h 0 cfg ! \ Set switch I/O-bit & led & frequency in 10kHz steps
-
-hx 40070000         1 cfg ! \ Default UART or UART1 = 40078000
-
-115200              2 cfg ! \ Baudrate is 115k2
-
-hx D0000004         3 cfg ! \ GPIO input address register
-
-4 cfg @ abs         4 cfg ! \ (Re)start the second image, if any
-
-hex  config                 \ Test new configuration
+hx D000,0000 @ 0= [if]
+v: inside
+    MAX-CLK
+    dm 480,000,000  over !  cell+       \ PLL clock
+    hx 150          over h! 2 +         \ Core voltage 1.7V
+    hx 5021         over h! 2 +         \ PLL dividers
+    4 dm 10 b+b     swap !              \ Peripheral & USB/ADC clock
+    4 cfg @ [if]                        \ Is it a duo version?
+        ramborder hx 3C44 + >r          \ MAX-CLK of core1
+        MAX-CLK @+      r@  !           \ Copy clock table
+        @+              r@ cell+  !
+        @               r> cell+ cell+ !
+    [then]
+    dm 15,000   0 cfg 2 + h!            \ Set clock to 150MHz
+    4 cfg @  abs  4 cfg !               \ Restart
+    v: fresh
+    config  led
+[else]
+     cr .( For use on core-0 only! )
+[then]
 
 \ freeze        \ Save new configuration, boots at startup & when you type COLD
 \ freeze2       \ Save as spare system, boots when you type COLD2

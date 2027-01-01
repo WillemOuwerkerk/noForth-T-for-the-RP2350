@@ -1,6 +1,6 @@
 (* Changing the configuration of noForth T solo & duo
 
-    0 CFG  = Switch S? & LED & clock frequency in 10kHz steps
+    0 CFG  = Switch S? and clock frequency in 10kHz steps
     1 CFG  = Used UART address
     2 CFG  = Baudrate in bits per second
     3 CFG  = GPIO input address register
@@ -24,19 +24,26 @@ Valid data for these parameters are:
 
 *)
 
-decimal
-
-24 02 b+b 15000 h+h 0 cfg ! \ Set switch I/O-bit & led & frequency in 10kHz steps
-
-hx 40070000         1 cfg ! \ Default UART or UART1 = 40078000
-
-115200              2 cfg ! \ Baudrate is 115k2
-
-hx D0000004         3 cfg ! \ GPIO input address register
-
-4 cfg @ abs         4 cfg ! \ (Re)start the second image, if any
-
-hex  config                 \ Test new configuration
+hx D000,0000 @ 0= [if]
+v: inside
+    MAX-CLK
+    dm 144,000,000  over !  cell+       \ PLL clock
+    hx B0           over h! 2 +         \ Core voltage 1.1V
+    hx 6042         over h! 2 +         \ PLL dividers
+    1 3 b+b         swap !              \ Peripheral & USB/ADC clock
+    4 cfg @ [if]                        \ Is it a duo version?
+        ramborder hx 3C44 + >r          \ MAX-CLK of core1
+        MAX-CLK @+  r@  !               \ Copy clock table
+        @+          r@ cell+  !
+        @           r> cell+ cell+ !
+    [then]
+    max-clk @ dm 10000 /  0 cfg 2 + h!  \ Set maximum clock freq.
+    4 cfg @  abs  4 cfg !               \ Restart
+    v: fresh
+    config  led
+[else]
+     cr .( For use on core-0 only! )
+[then]
 
 \ freeze        \ Save new configuration, boots at startup & when you type COLD
 \ freeze2       \ Save as spare system, boots when you type COLD2
